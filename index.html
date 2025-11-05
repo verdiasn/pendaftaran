@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Datang di PPDB SMKN 8 JEMBER - Daftar Sekarang!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#0D9488', 
+                        'secondary': '#FDBA74',
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+    .hero-bg {
+        background-image: 
+            linear-gradient(rgba(13, 148, 136, 0.85), rgba(203, 212, 212, 0.85)),
+            url('https://smkn8jember.sch.id/wp-content/uploads/2024/11/Desain-tanpa-judul.png');
+        background-size: cover;
+        background-position: center top; 
+        background-repeat: no-repeat;
+        background-attachment: fixed; 
+    }
+
+    @media (max-width: 768px) {
+        .hero-bg {
+            background-position: center;
+            background-attachment: scroll; 
+        }
+    }
+</style>
+
+</head>
+<body class="bg-white font-sans antialiased">
+
+    <nav class="sticky top-0 z-40 bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="text-2xl font-bold text-primary">SMKN 8 JEMBER</div>
+                <div class="hidden sm:ml-6 sm:flex sm:space-x-8">
+                    <a href="#alur" class="text-gray-500 hover:text-primary py-2 px-3 border-b-2 border-transparent hover:border-primary transition duration-150">Alur</a>
+                    <a href="#fitur" class="text-gray-500 hover:text-primary py-2 px-3 border-b-2 border-transparent hover:border-primary transition duration-150">Mengapa Kami?</a>
+                    <a href="#kontak" class="text-gray-500 hover:text-primary py-2 px-3 border-b-2 border-transparent hover:border-primary transition duration-150">Kontak</a>
+                </div>
+                <a href="proses.html" class="px-4 py-2 text-sm font-medium rounded-lg text-white bg-secondary hover:bg-orange-400 transition duration-150 shadow-md">
+                    DAFTAR SEKARANG
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-bg py-24 md:py-36 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight">
+                PPDB Online Tahun Ajaran 2025/2026
+            </h1>
+            <p class="mt-4 text-xl md:text-2xl font-light max-w-3xl mx-auto">
+                Daftarkan putra/putri Anda dengan mudah dan cepat melalui sistem penerimaan siswa baru online kami.
+            </p>
+            <div class="mt-10 flex justify-center space-x-4">
+                <a href="proses.html" class="px-8 py-3 text-lg font-bold rounded-full bg-secondary text-gray-900 hover:bg-orange-400 shadow-xl transition duration-300 transform hover:scale-105">
+                    Mulai Pendaftaran
+                </a>
+                <a href="#alur" class="px-8 py-3 text-lg font-bold rounded-full border-2 border-white text-white hover:bg-white hover:text-primary transition duration-300">
+                    Lihat Alur &rarr;
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="alur" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">Alur Pendaftaran 4 Langkah Mudah</h2>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="text-center p-6 bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300">
+                    <div class="w-12 h-12 mx-auto mb-4 flex items-center justify-center rounded-full bg-primary/20 text-primary font-extrabold text-2xl">1</div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Buat Akun</h3>
+                    <p class="text-gray-600 text-sm">Registrasi singkat dan verifikasi email/nomor telepon.</p>
+                </div>
+                <div class="text-center p-6 bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300">
+                    <div class="w-12 h-12 mx-auto mb-4 flex items-center justify-center rounded-full bg-primary/20 text-primary font-extrabold text-2xl">2</div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Lengkapi Data</h3>
+                    <p class="text-gray-600 text-sm">Isi formulir detail dan lakukan pendaftaran online.</p>
+                </div>
+                <div class="text-center p-6 bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300">
+                    <div class="w-12 h-12 mx-auto mb-4 flex items-center justify-center rounded-full bg-primary/20 text-primary font-extrabold text-2xl">3</div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Verifikasi Dokumen</h3>
+                    <p class="text-gray-600 text-sm">Tim sekolah akan memverifikasi kelengkapan dokumen Anda.</p>
+                </div>
+                <div class="text-center p-6 bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300">
+                    <div class="w-12 h-12 mx-auto mb-4 flex items-center justify-center rounded-full bg-primary/20 text-primary font-extrabold text-2xl">4</div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Cek Pengumuman</h3>
+                    <p class="text-gray-600 text-sm">Lihat hasil seleksi langsung melalui akun pendaftar Anda.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="fitur" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center text-gray-900 mb-12">Kemudahan Pendaftaran Bersama Kami</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <div class="p-6 border-t-4 border-primary bg-white shadow-md rounded-lg">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Tidak Ribet</h3>
+                    <p class="text-gray-600">Pendaftaran yang mudah dilakukan dengan mudah dan cepat.</p>
+                </div>
+                <div class="p-6 border-t-4 border-primary bg-white shadow-md rounded-lg">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Cek Status Real-time</h3>
+                    <p class="text-gray-600">Pendaftar dapat memantau status dokumen dan proses seleksi kapan saja, 24/7.</p>
+                </div>
+                <div class="p-6 border-t-4 border-primary bg-white shadow-md rounded-lg">
+                    <h3 class="text-xl font-semibold text-gray-900 mb-2">Dokumen Digital</h3>
+                    <p class="text-gray-600">Proses unggah dokumen yang efisien dan mengurangi penggunaan kertas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="kontak" class="bg-gray-800 text-white py-12 mt-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-xl font-semibold mb-4">Butuh Bantuan?</p>
+            <p class="text-gray-400 mb-6">Hubungi Kami di: +62336444112 atau email ke info@smkn8jember.sch.id</p>
+            <div class="mt-8 border-t border-gray-700 pt-6">
+                <p class="text-sm text-gray-500">&copy; 2025 SMKN 8 JEMBER. Aplikasi PPDB Dibuat oleh [Tim Jawir].</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PPDB SMKN 8 JEMBER - Formulir Pendaftaran Online</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#0D9488',
+                        'secondary': '#FDBA74',
+                        'success': '#10B981',
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 font-sans">
+
+    <!-- HEADER -->
+    <header class="bg-white shadow-md sticky top-0 z-50 backdrop-blur-lg bg-white/90">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <h1 class="text-xl font-bold text-primary">PPDB SMKN 8 JEMBER</h1>
+            <a href="#" class="text-sm font-medium text-gray-600 hover:text-primary transition duration-150">Cek Status</a>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="max-w-4xl mx-auto p-4 sm:p-6 lg:p-8 mt-8">
+        <div class="bg-white shadow-2xl rounded-xl p-8">
+            <h2 class="text-3xl font-extrabold text-gray-900 mb-6">Formulir Pendaftaran Siswa Baru</h2>
+
+            <!-- PROGRESS INDICATOR -->
+            <div id="progress-indicator" class="flex justify-between items-center mb-10 relative">
+                <div class="flex flex-col items-center w-1/3 relative">
+                    <div id="step-circle-1" class="w-10 h-10 flex items-center justify-center rounded-full bg-primary text-white font-bold transition-all duration-300">1</div>
+                    <span class="mt-2 text-xs sm:text-sm font-semibold text-primary text-center">Data Pribadi</span>
+                </div>
+
+                <div class="absolute top-5 left-1/3 w-1/3 h-0.5 bg-gray-300 -translate-x-1/2"></div>
+                <div class="absolute top-5 right-1/3 w-1/3 h-0.5 bg-gray-300 translate-x-1/2"></div>
+
+                <div class="flex flex-col items-center w-1/3 relative">
+                    <div id="step-circle-2" class="w-10 h-10 flex items-center justify-center rounded-full border-2 border-gray-300 text-gray-500 font-bold transition-all duration-300">2</div>
+                    <span class="mt-2 text-xs sm:text-sm text-gray-500 text-center">Data Orang Tua</span>
+                </div>
+
+                <div class="flex flex-col items-center w-1/3 relative">
+                    <div id="step-circle-3" class="w-10 h-10 flex items-center justify-center rounded-full border-2 border-gray-300 text-gray-500 font-bold transition-all duration-300">3</div>
+                    <span class="mt-2 text-xs sm:text-sm text-gray-500 text-center">Unggah Dokumen</span>
+                </div>
+            </div>
+
+            <!-- FORM -->
+            <form id="ppdb-form">
+                <!-- STEP 1 -->
+                <div id="step-1" class="form-step">
+                    <p class="text-lg font-medium text-gray-700 mb-6 border-b pb-2">Langkah 1: Isi Data Pribadi Anda</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="nama" class="block text-sm font-medium text-gray-700">Nama Lengkap</label>
+                            <input type="text" id="nama" class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-primary focus:border-primary" required>
+                        </div>
+                        <div>
+                            <label for="tempat_lahir" class="block text-sm font-medium text-gray-700">Tempat Lahir</label>
+                            <input type="text" id="tempat_lahir" class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-primary focus:border-primary" required>
+                        </div>
+                        <div>
+                            <label for="tanggal_lahir" class="block text-sm font-medium text-gray-700">Tanggal Lahir</label>
+                            <input type="date" id="tanggal_lahir" class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-primary focus:border-primary" required>
+                        </div>
+                        <div>
+                            <label for="asal_sekolah" class="block text-sm font-medium text-gray-700">Asal Sekolah</label>
+                            <input type="text" id="asal_sekolah" class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-primary focus:border-primary" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 2 -->
+                <div id="step-2" class="form-step hidden">
+                    <p class="text-lg font-medium text-gray-700 mb-6 border-b pb-2">Langkah 2: Informasi Orang Tua/Wali</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="nama_ayah" class="block text-sm font-medium text-gray-700">Nama Ayah</label>
+                            <input type="text" id="nama_ayah" class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-primary focus:border-primary" required>
+                        </div>
+                        <div>
+                            <label for="pekerjaan_ayah" class="block text-sm font-medium text-gray-700">Pekerjaan Ayah</label>
+                            <input type="text" id="pekerjaan_ayah" class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-primary focus:border-primary" required>
+                        </div>
+                        <div>
+                            <label for="nama_ibu" class="block text-sm font-medium text-gray-700">Nama Ibu</label>
+                            <input type="text" id="nama_ibu" class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-primary focus:border-primary" required>
+                        </div>
+                        <div>
+                            <label for="pekerjaan_ibu" class="block text-sm font-medium text-gray-700">Pekerjaan Ibu</label>
+                            <input type="text" id="pekerjaan_ibu" class="mt-1 block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-primary focus:border-primary" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 3 -->
+                <div id="step-3" class="form-step hidden">
+                    <p class="text-lg font-medium text-gray-700 mb-6 border-b pb-2">Langkah 3: Unggah Dokumen Pendukung</p>
+
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Scan Rapor Terakhir (PDF/JPG Max 2MB)</label>
+                        <div class="mt-1 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-md hover:border-primary transition duration-200 cursor-pointer">
+                            <div class="space-y-1 text-center">
+                                <svg class="mx-auto h-12 w-12 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48" aria-hidden="true">
+                                    <path d="M28 8H10c-1.1 0-2 .9-2 2v28c0 1.1.9 2 2 2h28c1.1 0 2-.9 2-2V20M20 20v16M20 36h16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                                <div class="flex text-sm text-gray-600">
+                                    <label class="relative cursor-pointer bg-white rounded-md font-medium text-primary hover:text-teal-700 focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-primary">
+                                        <span>Unggah file</span>
+                                        <input id="file-upload" name="file-upload" type="file" class="sr-only">
+                                    </label>
+                                    <p class="pl-1">atau tarik dan lepas</p>
+                                </div>
+                                <p class="text-xs text-gray-500">
+                                    PDF, JPG, PNG hingga 2MB
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="success-message" class="hidden mt-8 p-4 bg-green-100 border border-green-400 text-green-700 rounded-lg" role="alert">
+                        <p class="font-bold">Pendaftaran Selesai!</p>
+                        <p class="text-sm">Terima kasih, data Anda berhasil dikirim. Silakan cek email Anda untuk detail Nomor Pendaftaran.</p>
+                    </div>
+                </div>
+
+                <!-- NAVIGATION BUTTONS -->
+                <div class="mt-10 pt-6 border-t border-gray-200 flex justify-between">
+                    <button type="button" id="prev-btn" class="px-6 py-2 text-sm font-semibold rounded-lg text-gray-600 border border-gray-300 hover:bg-gray-100 transition duration-150 hidden">
+                        &larr; Kembali
+                    </button>
+                    <button type="button" id="next-btn" class="px-6 py-2 text-sm font-semibold rounded-lg bg-primary text-white hover:bg-teal-700 shadow-md transition duration-150">
+                        Lanjut &rarr;
+                    </button>
+                    <button type="submit" id="submit-btn" class="px-6 py-2 text-sm font-semibold rounded-lg bg-success text-white hover:bg-emerald-700 shadow-md transition duration-150 hidden">
+                        Kirim Pendaftaran
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <!-- SCRIPT -->
+    <script>
+        let currentStep = 1;
+        const formSteps = document.querySelectorAll('.form-step');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const submitBtn = document.getElementById('submit-btn');
+        const form = document.getElementById('ppdb-form');
+        const successMessage = document.getElementById('success-message');
+
+        function showStep(step) {
+            formSteps.forEach(stepElement => stepElement.classList.add('hidden'));
+            document.getElementById(`step-${step}`).classList.remove('hidden');
+
+            prevBtn.classList.toggle('hidden', step === 1 || step === 4);
+            nextBtn.classList.toggle('hidden', step === 3 || step === 4);
+            submitBtn.classList.toggle('hidden', step !== 3);
+
+            for (let i = 1; i <= 3; i++) {
+                const circle = document.getElementById(`step-circle-${i}`);
+                const span = circle.nextElementSibling;
+
+                const successColor = 'bg-success';
+                const successTextColor = 'text-success';
+                const primaryColor = 'bg-primary';
+                const primaryTextColor = 'text-primary';
+                const grayBorder = 'border-gray-300';
+                const grayText = 'text-gray-500';
+
+                if (i < step) {
+                    circle.classList.replace(primaryColor, successColor);
+                    circle.classList.replace(grayBorder, successColor);
+                    circle.classList.replace(grayText, 'text-white');
+                    span.classList.replace(grayText, successTextColor);
+                    span.classList.remove(primaryTextColor);
+                } else if (i === step) {
+                    circle.classList.add(primaryColor);
+                    circle.classList.remove(successColor, grayBorder, grayText);
+                    circle.classList.add('text-white');
+                    span.classList.remove(grayText, successTextColor);
+                    span.classList.add(primaryTextColor);
+                } else {
+                    circle.classList.remove(primaryColor, successColor);
+                    circle.classList.add('border-2', grayBorder, grayText);
+                    circle.classList.remove('text-white');
+                    span.classList.remove(primaryTextColor, successTextColor);
+                    span.classList.add(grayText);
+                }
+            }
+        }
+
+        function validateCurrentStep() {
+            const currentStepElement = document.getElementById(`step-${currentStep}`);
+            const requiredInputs = currentStepElement.querySelectorAll('[required]');
+            
+            for (let input of requiredInputs) {
+                if (!input.value.trim()) {
+                    alert(`Mohon lengkapi semua bidang wajib di Langkah ${currentStep} (${input.previousElementSibling.textContent}).`);
+                    input.focus();
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        nextBtn.addEventListener('click', () => {
+            if (validateCurrentStep() && currentStep < 3) {
+                currentStep++;
+                showStep(currentStep);
+            }
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (currentStep > 1) {
+                currentStep--;
+                showStep(currentStep);
+            }
+        });
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            document.getElementById(`step-3`).classList.add('hidden');
+            submitBtn.classList.add('hidden');
+            prevBtn.classList.add('hidden');
+            nextBtn.classList.add('hidden');
+            successMessage.classList.remove('hidden');
+            currentStep = 4;
+        });
+
+        showStep(currentStep);
+    </script>
+</body>
+</html>
